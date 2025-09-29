@@ -1,0 +1,30 @@
+{% extends 'my_app/base.html' %}
+
+{% block content %}
+
+{% if messages %}
+	{% for message in messages %}
+	<div class="alert-info" role="alert">
+		{{ message }}
+	</div>
+	{% endfor %}
+{% endif %}
+
+<center>
+	<h1>Zadanie 2</h1>
+	<form method="post">
+		{% csrf_token %}
+		{{ form.as_p }}
+		<button type="submit" class="btn btn-primary">Submit</button>
+	</form>
+
+	{% if result %}
+		<ul style="list-style:none;">
+			<li><strong>Year</strong> {{ result.year }}</li>
+			<li><strong>Month</strong> {{ result.month }} </li>
+			<li><strong>Day</strong> {{ result.day }} </li>
+			<li><strong>Sex</strong> {{ result.sex }} </li>
+		</ul>
+	{% endif %}
+</center>
+{% endblock %}

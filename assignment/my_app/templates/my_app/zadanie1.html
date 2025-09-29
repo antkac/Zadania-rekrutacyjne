@@ -1,0 +1,23 @@
+{% extends 'my_app/base.html' %}
+
+{% block content %}
+
+<h1>Zadanie 1</h1>
+<form method="post" enctype="multipart/form-data">
+
+	{% csrf_token %}
+	<input type="file" name="document">
+	<button type="submit" class="btn btn-primary">Upload File</button>
+	
+</form>
+
+{% if output %}
+	<div class="card" style="width: 28rem;">
+	  <div class="card-body">
+	    <h5 class="card-title">Output</h5>
+	    <p class="card-text">{{ output }}</p>
+	  </div>
+	</div>
+{% endif %}
+
+{% endblock %}
